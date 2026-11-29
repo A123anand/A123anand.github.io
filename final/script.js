@@ -5,12 +5,14 @@ const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 const speed = 0.1;
 const totalBalls = 20;
-const radiusInches = 3;
+const radiusInches = 1;
 const PX_PER_INCH = 96;
 const width = (canvas.width = window.innerWidth);
 const height = (canvas.height = window.innerHeight);
+// const width = (canvas.width = window.innerWidth);
+// const height = (canvas.height = window.innerHeight);
 const enteredDisplay = document.querySelector("#entered");
-const clearButton = document.querySelector("#clear");
+// const clearButton = document.querySelector("#clear");
 const phoneDisplay = document.querySelector("#phone-display");
 const countryCode = document.querySelector("#country-code");
 const deleteBtn = document.querySelector("#delete-btn");
@@ -19,7 +21,8 @@ const entered = [];
 
 
 function updateDisplay() {
-  enteredDisplay.textContent = "Entered: " + entered.join("");
+  phoneDisplay.value = entered.join("");
+  if (enteredDisplay) enteredDisplay.textContent = "Entered: " + entered.join("");
 }
 
 // clearButton.addEventListener("click", () => {
@@ -28,27 +31,38 @@ function updateDisplay() {
 // });
 
 function updateDisplay() {
-  enteredDisplay.textContent = "Entered: " + entered.join("");
+  phoneDisplay.value = entered.join("");
+  if (enteredDisplay) enteredDisplay.textContent = "Entered: " + entered.join("");
+  // enteredDisplay.textContent = "Entered: " + entered.join("");
 }
 
-clearButton.addEventListener("click", () => {
-  entered.length = 0;
+// clearButton.addEventListener("click", () => {
+//   entered.length = 0;
+//   updateDisplay();
+// });
+deleteBtn.addEventListener("click", () => {
+  entered.pop();
   updateDisplay();
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // stops the page reloading
+  console.log("Submitted:", countryCode.value.trim() + entered.join(""));
 });
 function updatenumber(digits){
   entered.push(digits);
   updateDisplay();
 }
-// 5 in * 96 px/in = 480 px, capped so a ball always fits in the window
+// 5 in * 96 px/in = 480 px
 const ballRadius = Math.min(radiusInches * PX_PER_INCH, width / 2, height / 2);
 
-// function to generate random number
+//  random number
 
 function random(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-// function to generate random color
+//random color
 
 function randomRGB() {
   // return `rgb(${random(0, 255)},${random(0, 255)},${random(0, 255)})`;
@@ -174,14 +188,14 @@ function loop() {
   ctx.fillStyle = "rgb(0 0 0 / 25%)";
   ctx.fillRect(0, 0, width, height);
 
-  // pass 1: all circles
+ 
   for (const ball of balls) {
     ball.draw();
   }
 
-  // pass 2: numbers on top, then move and check collisions
+  
   for (const ball of balls) {
-    ball.drawNumber(); // FIX: was never called
+    ball.drawNumber(); 
     ball.update();
     // ball.collisionDetect();
   }
