@@ -1,6 +1,4 @@
 // js
-// setup canvas
-
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 const speed = 0.1;
@@ -9,8 +7,7 @@ const radiusInches = 1;
 const PX_PER_INCH = 96;
 const width = (canvas.width = window.innerWidth);
 const height = (canvas.height = window.innerHeight);
-// const width = (canvas.width = window.innerWidth);
-// const height = (canvas.height = window.innerHeight);
+
 const enteredDisplay = document.querySelector("#entered");
 // const clearButton = document.querySelector("#clear");
 const phoneDisplay = document.querySelector("#phone-display");
@@ -36,13 +33,14 @@ function updateDisplay() {
   // enteredDisplay.textContent = "Entered: " + entered.join("");
 }
 
-// clearButton.addEventListener("click", () => {
-//   entered.length = 0;
-//   updateDisplay();
-// });
+
 deleteBtn.addEventListener("click", () => {
   entered.pop();
   updateDisplay();
+  function showAlert() {
+    alert("DELETE");
+  }
+  showAlert();
 });
 
 form.addEventListener("submit", (e) => {
@@ -172,7 +170,7 @@ canvas.addEventListener("click", (event) => {
 
 
 //     entered.push(ball.digit);
-// updateDisplay();
+
   for (let i = balls.length -1; i>=0; i--){
     const ball = balls[i];
     const dx = clickX - ball.x;
@@ -180,7 +178,12 @@ canvas.addEventListener("click", (event) => {
     if (Math.sqrt(dx * dx + dy * dy) <= ball.size) {
       entered.push(ball.digit);
       updateDisplay();
-      break;
+      function showAler1t() {
+    alert("NUMBER ADDED");}
+    showAler1t();
+    ball.velX = random(-5, 4) * speed;
+    ball.velY = random(-5, 3) * speed;
+    break;
     }
 }
 });
