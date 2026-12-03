@@ -7,7 +7,6 @@ const radiusInches = 1;
 const PX_PER_INCH = 96;
 const width = (canvas.width = window.innerWidth);
 const height = (canvas.height = window.innerHeight);
-
 const enteredDisplay = document.querySelector("#entered");
 // const clearButton = document.querySelector("#clear");
 const phoneDisplay = document.querySelector("#phone-display");
@@ -46,6 +45,10 @@ deleteBtn.addEventListener("click", () => {
 form.addEventListener("submit", (e) => {
   e.preventDefault(); // stops the page reloading
   console.log("Submitted:", countryCode.value.trim() + entered.join(""));
+  function showAlertS() {
+    alert("SUBMITTED");
+  }
+  showAlertS();
 });
 function updatenumber(digits){
   entered.push(digits);
@@ -178,11 +181,13 @@ canvas.addEventListener("click", (event) => {
     if (Math.sqrt(dx * dx + dy * dy) <= ball.size) {
       entered.push(ball.digit);
       updateDisplay();
-      function showAler1t() {
+    function showAler1t() {
     alert("NUMBER ADDED");}
     showAler1t();
+    //this would be where the ball's velocity could be randomized after being clicked
     ball.velX = random(-5, 4) * speed;
     ball.velY = random(-5, 3) * speed;
+    e.preventDefault();
     break;
     }
 }
