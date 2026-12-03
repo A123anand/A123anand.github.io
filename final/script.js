@@ -1,7 +1,7 @@
 // js
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
-const speed = 0.1;
+const speed = 0.7;
 const totalBalls = 20;
 const radiusInches = 1;
 const PX_PER_INCH = 96;
@@ -185,9 +185,9 @@ canvas.addEventListener("click", (event) => {
     alert("NUMBER ADDED");}
     showAler1t();
     //this would be where the ball's velocity could be randomized after being clicked
-    ball.velX = random(-5, 4) * speed;
-    ball.velY = random(-5, 3) * speed;
-    e.preventDefault();
+    ball.velX = random(-8, 9) * speed;
+    ball.velY = random(-8, 5) * speed;
+    //event.preventDefault();
     break;
     }
 }
