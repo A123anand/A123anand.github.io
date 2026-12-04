@@ -1,2 +1,8 @@
 Reflection:
-By:Amisha Anand
+
+I personally have mixed feelings. I think it's a great tool that can speed up your work, but it can also make your life harder. At the end of the day, it's a bunch of algorithms working together to give you an answer that seems close to what you want. It's a great tool, though. 
+I felt like Claude wouldn't listen to me when I asked it to do something, genuinely. Like I would ask it to not give me any JS code, and it would. I think I structure my html/css differently, so when I read through what it gave me, it felt harder. For something as simple as semantic HTML, I would prefer to have just written it myself and used it to help me with cooler JS features.
+It was easy to prompt; however, I ended up giving it a picture of what I wanted and what I didn't like, and that helped me explain what I was looking for. 
+I noticed it messed up some of the naming conventions I had given it, and I had to have it decide on one name so that it would edit it in the HTML and CSS. It was faster, but I personally think that I could have done it faster if I had written out some of the HTML myself and had AI just fill in some of the more advanced stuff.
+Alerts! I love using them to make people annoyed; a lot of my friends thought the website was like a hard game with annoying ads. I think it was harder, because when I make my own variables, I typically know exactly what I need to do, but with this I kinda had to keep referencing the html/css which was annoying. I ended up learning a lot while making this project. I was able to enhance my JavaScript skills and learn more syntax than before!
+I am planning and currently working on a website for my portfolio. My current goal is to try to keep it super static with no backend to collect data, and I may use some JavaScript to add some fun interactive elements and objects that move around the page!
