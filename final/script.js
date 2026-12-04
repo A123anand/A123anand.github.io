@@ -3,10 +3,8 @@ const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 const speed = 0.7;
 const totalBalls = 20;
-const radiusInches = 1;
-const PX_PER_INCH = 96;
-const width = (canvas.width = window.innerWidth);
-const height = (canvas.height = window.innerHeight);
+const width = (canvas.width = canvas.clientWidth);
+const height = (canvas.height = canvas.clientHeight);
 const enteredDisplay = document.querySelector("#entered");
 // const clearButton = document.querySelector("#clear");
 const phoneDisplay = document.querySelector("#phone-display");
@@ -43,7 +41,7 @@ deleteBtn.addEventListener("click", () => {
 });
 
 form.addEventListener("submit", (e) => {
-  e.preventDefault(); // stops the page reloading
+  e.preventDefault();
   console.log("Submitted:", countryCode.value.trim() + entered.join(""));
   function showAlertS() {
     alert("SUBMITTED");
@@ -54,8 +52,8 @@ function updatenumber(digits){
   entered.push(digits);
   updateDisplay();
 }
-// 5 in * 96 px/in = 480 px
-const ballRadius = Math.min(radiusInches * PX_PER_INCH, width / 2, height / 2);
+
+const ballRadius = random(50, 90);
 
 //  random number
 
@@ -68,9 +66,8 @@ function random(min, max) {
 function randomRGB() {
   // return `rgb(${random(0, 255)},${random(0, 255)},${random(0, 255)})`;
   const hue = Math.floor(Math.random() * 360);
-  const saturation = Math.floor(Math.random() * 30) + 70; // 70% - 100%
-  const lightness = Math.floor(Math.random() * 10) + 80;  // 80% - 90%
-
+  const saturation = Math.floor(Math.random() * 30) + 70; 
+  const lightness = Math.floor(Math.random() * 10) + 80;
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 }
 
@@ -162,7 +159,7 @@ while (balls.length < totalBalls) {
   balls.push(ball);
 }
 canvas.addEventListener("click", (event) => {
-  // convert click position to canvas coordinates
+  
   const rect = canvas.getBoundingClientRect();
   const clickX = (event.clientX - rect.left) * (canvas.width / rect.width);
   const clickY = (event.clientY - rect.top) * (canvas.height / rect.height);
@@ -170,6 +167,12 @@ canvas.addEventListener("click", (event) => {
 //   const dy = clickY - ball.y;
 //   if (Math.sqrt(dx * dx + dy * dy) <= ball.size) {
 //     console.log("Clicked digit:", ball.digit);
+//  function getMousePosition(canvas, event) {
+//             let rect = canvas.getBoundingClientRect();
+//             let x = event.clientX - rect.left;
+//             let y = event.clientY - rect.top;
+//       
+//         }
 
 
 //     entered.push(ball.digit);
