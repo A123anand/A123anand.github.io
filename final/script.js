@@ -177,6 +177,7 @@ canvas.addEventListener("click", (event) => {
 // const element = document.querySelector('#my-element');
 // const rect = element.getBoundingClientRect();
 // console.log(rect.top, rect.left, rect.width, rect.height);
+//stackoverflow
 //----------------------------------------
 //     entered.push(ball.digit);
 //     const ball = balls[i];
