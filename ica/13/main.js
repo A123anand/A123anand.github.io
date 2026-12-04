@@ -2,7 +2,8 @@
 
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
-
+const speed = 1;
+const totalBalls = 50;
 const width = (canvas.width = window.innerWidth);
 const height = (canvas.height = window.innerHeight);
 
@@ -14,8 +15,8 @@ function random(min, max) {
 
 // function to generate random color
 
-function randomRGB() {
-  return `rgb(${random(0, 255)},${random(0, 255)},${random(0, 255)})`;
+function randomPastel() {
+  return `hsl(${random(0, 360)}, 70%, 85%)`;
 }
 class Ball {
   constructor(x, y, velX, velY, color, size) {
@@ -25,12 +26,21 @@ class Ball {
     this.velY = velY;
     this.color = color;
     this.size = size;
+    this.digit = random(0, 9);
+    
   }
   draw() {
     ctx.beginPath();
     ctx.fillStyle = this.color;
     ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
     ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.font = `${this.size}px Lato`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(this.digit, this.x, this.y);
+ 
+
   }
   update() {
     if (this.x + this.size >= width) {
@@ -60,7 +70,7 @@ class Ball {
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < this.size + ball.size) {
-          ball.color = this.color = randomRGB();
+          ball.color = this.color = randomPastel();
         }
       }
     }
@@ -69,7 +79,7 @@ class Ball {
 
 const balls = [];
 
-while (balls.length < 500) {
+while (balls.length < totalBalls)  {
   const size = random(10, 50);
   const ball = new Ball(
     // ball position always drawn at least one ball width
@@ -78,7 +88,7 @@ while (balls.length < 500) {
     random(0 + size, height - size),
     random(-7, 7),
     random(-7, 7),
-    randomRGB(),
+    randomPastel(),
     size,
   );
 
