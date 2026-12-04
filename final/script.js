@@ -195,7 +195,6 @@ let clicked = null;
       clicked = ball;
     }
   }
-
   if (clicked) {
     entered.push(clicked.digit);
     updateDisplay();
