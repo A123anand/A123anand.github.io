@@ -167,12 +167,16 @@ canvas.addEventListener("click", (event) => {
 //   const dy = clickY - ball.y;
 //   if (Math.sqrt(dx * dx + dy * dy) <= ball.size) {
 //     console.log("Clicked digit:", ball.digit);
+//example code for mouse to canvas position
 //  function getMousePosition(canvas, event) {
 //             let rect = canvas.getBoundingClientRect();
 //             let x = event.clientX - rect.left;
 //             let y = event.clientY - rect.top;
 //       
 //         }
+// const element = document.querySelector('#my-element');
+// const rect = element.getBoundingClientRect();
+// console.log(rect.top, rect.left, rect.width, rect.height);
 
 
 //     entered.push(ball.digit);
