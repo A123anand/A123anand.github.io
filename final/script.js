@@ -161,8 +161,8 @@ while (balls.length < totalBalls) {
 canvas.addEventListener("click", (event) => {
   
   const rect = canvas.getBoundingClientRect();
-  const clickX = (event.clientX - rect.left) * (canvas.width / rect.width);
-  const clickY = (event.clientY - rect.top) * (canvas.height / rect.height);
+  const clickX = (event.clientX - rect.left);
+  const clickY = (event.clientY - rect.top);
 //   const dx = clickX - ball.x;
 //   const dy = clickY - ball.y;
 //   if (Math.sqrt(dx * dx + dy * dy) <= ball.size) {
