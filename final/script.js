@@ -113,20 +113,16 @@ class Ball {
     ctx.textBaseline = "middle";
     ctx.fillText(this.digit, this.x, this.y);
   }
-
   update() {
     if (this.x + this.size >= width || this.x - this.size <= 0) {
       this.velX = -this.velX;
     }
-
     if (this.y + this.size >= height || this.y - this.size <= 0) {
       this.velY = -this.velY;
     }
-
     this.x += this.velX;
     this.y += this.velY;
   }
-
   collisionDetect() {
     for (const ball of balls) {
       if (this !== ball) {
@@ -202,20 +198,15 @@ let clicked = null;
     updateDisplay();
     clicked.velX = random(-8, 9) * speed;
     clicked.velY = random(-8, 5) * speed;
-
     showAler1t();
   }
 });
 function loop() {
   ctx.fillStyle = "rgb(0 0 0 / 25%)";
   ctx.fillRect(0, 0, width, height);
-
- 
   for (const ball of balls) {
     ball.draw();
-  }
-
-  
+  } 
   for (const ball of balls) {
     ball.drawNumber(); 
     ball.update();
@@ -223,10 +214,7 @@ function loop() {
   }
   requestAnimationFrame(loop);
 }
-
 loop();
-
-
 // const canvas = document.querySelector("canvas");
 // const ctx = canvas.getContext("2d");
 // const speed = 1;
@@ -266,26 +254,20 @@ loop();
 //     ctx.textAlign = "center";
 //     ctx.textBaseline = "middle";
 //     ctx.fillText(this.digit, this.x, this.y);
- 
-
 //   }
 //   update() {
 //     if (this.x + this.size >= width) {
 //       this.velX = -this.velX;
 //     }
-
 //     if (this.x - this.size <= 0) {
 //       this.velX = -this.velX;
 //     }
-
 //     if (this.y + this.size >= height) {
 //       this.velY = -this.velY;
 //     }
-
 //     if (this.y - this.size <= 0) {
 //       this.velY = -this.velY;
 //     }
-
 //     this.x += this.velX;
 //     this.y += this.velY;
 //   }
@@ -295,7 +277,6 @@ loop();
 //         const dx = this.x - ball.x;
 //         const dy = this.y - ball.y;
 //         const distance = Math.sqrt(dx * dx + dy * dy);
-
 //         if (distance < this.size + ball.size) {
 //           ball.color = this.color = randomPastel();
 //         }
@@ -303,9 +284,7 @@ loop();
 //     }
 //   }
 // }
-
 // const balls = [];
-
 // while (balls.length < totalBalls)  {
 //   const size = random(10, 50);
 //   const ball = new Ball(
@@ -318,22 +297,17 @@ loop();
 //     randomPastel(),
 //     size,
 //   );
-
 //   balls.push(ball);
 // }
-
 // function loop() {
 //   ctx.fillStyle = "rgb(0 0 0 / 25%)";
 //   ctx.fillRect(0, 0, width, height);
-
 //   for (const ball of balls) {
 //     ball.draw();
 //     ball.update();
 //     ball.collisionDetect();
 //   }
-
 //   requestAnimationFrame(loop);
 // }
-
 // loop();\
 // balls! code to reference
