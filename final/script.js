@@ -146,6 +146,7 @@ const balls = [];
 
 while (balls.length < totalBalls) {
   const size = ballRadius;
+  //inital constructors for Ball
   const ball = new Ball(
     random(size, width - size),
     random(size, height - size),
